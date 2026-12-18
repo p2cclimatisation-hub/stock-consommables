@@ -65,5 +65,10 @@
   <!-- Librairie de scan QR / Code-barres -->
   <script src="https://unpkg.com/html5-qrcode"></script>
   <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
 </body>
 </html>
