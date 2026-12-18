@@ -117,11 +117,14 @@ async function demarrerScan() {
 
   try {
     await html5QrCode.start(
-      { facingMode: "environment" },
-      { fps: 10, qrbox: (viewfinderWidth, viewfinderHeight) => {
-  const taille = Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.8);
-  return { width: taille, height: taille };
-} } },
+   { facingMode: "environment" },
+      {
+        fps: 10,
+        qrbox: (viewfinderWidth, viewfinderHeight) => {
+          const taille = Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.8);
+          return { width: taille, height: taille };
+        }
+      },
       function (texteLu) {
         traiterCodeScanne(texteLu.trim());
       }
