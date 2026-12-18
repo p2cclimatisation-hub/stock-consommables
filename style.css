@@ -244,3 +244,13 @@ h1 {
   color: #555;
   font-family: monospace;
 }
+#lecteur-camera {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+#lecteur-camera video {
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover;
+}
