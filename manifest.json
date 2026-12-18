@@ -1,0 +1,8 @@
+{
+  "name": "Stock de Consommables",
+  "short_name": "Mon Stock",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2c3e50"
+}
