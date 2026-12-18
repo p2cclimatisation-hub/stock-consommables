@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Stock de Consommables</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="conteneur">
+    <h1>📦 Stock de Consommables</h1>
+
+    <!-- Formulaire pour ajouter un nouvel article -->
+    <form id="form-ajout" class="formulaire">
+      <input type="text" id="nom-article" placeholder="Nom de l'article (ex: Chevilles 8mm)" required>
+      <input type="text" id="code-article" placeholder="Code / QR (optionnel)">
+      <select id="cat-article">
+        <option value="Dépôt">Dépôt</option>
+        <option value="Camion">Camion</option>
+        <option value="Quincaillerie">Quincaillerie</option>
+        <option value="Électricité">Électricité</option>
+      </select>
+      <input type="number" id="qte-article" placeholder="Qté" min="0" value="10" required>
+      <input type="number" id="seuil-article" placeholder="Alerte à" min="0" value="5" required>
+      <button type="submit">Ajouter</button>
+    </form>
+
+    <!-- Bouton et zone de scan caméra -->
+    <div class="zone-scan-conteneur">
+      <button type="button" id="btn-scanner" class="btn-scanner">📷 Scanner un QR / Code-barres</button>
+      <button type="button" id="btn-fermer-scan" class="btn-fermer-scan" hidden>Fermer la caméra</button>
+      <div id="lecteur-camera" hidden></div>
+      <p id="message-scan" class="message-scan"></p>
+    </div>
+
+    <!-- Barre de recherche et filtres -->
+    <div class="barre-filtres">
+      <input type="text" id="recherche" placeholder="🔍 Rechercher par nom ou code...">
+      <select id="filtre-cat">
+        <option value="TOUTES">Toutes les zones</option>
+        <option value="Dépôt">Dépôt</option>
+        <option value="Camion">Camion</option>
+        <option value="Quincaillerie">Quincaillerie</option>
+        <option value="Électricité">Électricité</option>
+      </select>
+      <label class="filtre-label">
+        <input type="checkbox" id="filtre-bas">
+        Stock bas uniquement
+      </label>
+    </div>
+
+    <!-- Sauvegarde / Export / Import -->
+    <div class="barre-export">
+      <button type="button" id="btn-export-csv" class="btn-secondaire">Exporter CSV</button>
+      <button type="button" id="btn-export-json" class="btn-secondaire">Exporter JSON</button>
+      <label for="input-import-json" class="btn-secondaire btn-label">Importer JSON</label>
+      <input type="file" id="input-import-json" accept=".json,application/json" hidden>
+    </div>
+
+    <!-- La liste des articles s'affichera ici -->
+    <div id="liste-articles"></div>
+  </div>
+
+  <!-- Librairie de scan QR / Code-barres -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="app.js"></script>
+</body>
+</html>
