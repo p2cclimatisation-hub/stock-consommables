@@ -244,13 +244,24 @@ h1 {
   color: #555;
   font-family: monospace;
 }
-#lecteur-camera {
-  width: 100% !important;
-  max-width: 100% !important;
+#lecteur-camera.scanner-plein-ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-#lecteur-camera video {
+#lecteur-camera.scanner-plein-ecran > div,
+#lecteur-camera.scanner-plein-ecran video,
+#lecteur-camera.scanner-plein-ecran canvas {
   width: 100% !important;
-  height: auto !important;
-  object-fit: cover;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
 }
