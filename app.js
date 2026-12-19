@@ -43,7 +43,8 @@ function afficherArticles() {
       article.nom.toLowerCase().includes(texteRecherche) ||
       codeArticle.includes(texteRecherche);
     const correspondCat = categorieChoisie === "TOUTES" || catArticle === categorieChoisie;
-    const estBas = article.quantite <= article.seuil;
+    const seuilArticle = article.seuil ?? 2;
+    const estBas = article.quantite <= seuilArticle;
 
     if (seulementBas) {
       return correspondNomOuCode && correspondCat && estBas;
@@ -58,7 +59,8 @@ function afficherArticles() {
 
   articlesFiltres.forEach(function (article) {
     const catArticle = article.categorie || "Dépôt";
-    const estBas = article.quantite <= article.seuil;
+    const seuilArticle = article.seuil ?? 2;
+    const estBas = article.quantite <= seuilArticle;
 
     const div = document.createElement("div");
     div.className = "article" + (estBas ? " alerte" : "");
@@ -68,12 +70,13 @@ function afficherArticles() {
         <strong>${article.nom}</strong>
         <span class="badge-cat">${catArticle}</span>
         ${article.code ? `<div class="code-badge">Code : ${article.code}</div>` : ""}
-        <div class="message-alerte">${estBas ? "⚠️ Stock bas (seuil : " + article.seuil + ")" : ""}</div>
+        <div class="message-alerte">${estBas ? "⚠️ Stock bas (seuil : " + seuilArticle + ")" : ""}</div>
       </div>
       <div class="actions">
         <button class="btn btn-moins" onclick="modifierQuantite(${article.id}, -1)">-</button>
         <span class="quantite">${article.quantite}</span>
         <button class="btn btn-plus" onclick="modifierQuantite(${article.id}, 1)">+</button>
+        <button class="btn btn-seuil" onclick="modifierSeuil(${article.id})" title="Modifier le seuil">Seuil (${seuilArticle})</button>
         <button class="btn btn-suppr" onclick="supprimerArticle(${article.id})" title="Supprimer">✕</button>
       </div>
     `;
@@ -100,6 +103,24 @@ function supprimerArticle(id) {
   afficherArticles();
 }
 
+function modifierSeuil(id) {
+  const article = articles.find((a) => a.id === id);
+  if (!article) return;
+
+  const actuel = article.seuil ?? 2;
+  const saisie = prompt(`Nouveau seuil de stock bas pour "${article.nom}" :`, actuel);
+  if (saisie === null) return;
+
+  const texte = saisie.trim();
+  if (texte === "") return;
+
+  const valeur = Number(texte);
+  if (Number.isNaN(valeur) || valeur < 0) return;
+
+  article.seuil = valeur;
+  sauvegarder();
+  afficherArticles();
+}
 // --- LOGIQUE DE SCAN CAMERA ---
 async function demarrerScan() {
   if (typeof Html5Qrcode === "undefined") {
@@ -219,7 +240,7 @@ function importerJSON(event) {
           code: String(item.code || ""),
           categorie: String(item.categorie || "Dépôt"),
           quantite: Number(item.quantite) || 0,
-          seuil: Number(item.seuil) || 0
+         seuil: Number.isNaN(Number(item.seuil)) ? 2 : Math.max(0, Number(item.seuil)),
         };
       });
       sauvegarder();
@@ -235,14 +256,15 @@ function importerJSON(event) {
 
 formAjout.addEventListener("submit", function (event) {
   event.preventDefault();
-
+const seuilSaisi = Number(inputSeuil.value);
+  const seuil = inputSeuil.value === "" || Number.isNaN(seuilSaisi) ? 2 : Math.max(0, seuilSaisi);
   const nouvelArticle = {
     id: Date.now(),
     nom: inputNom.value.trim(),
     code: inputCode.value.trim(),
     categorie: selectCat.value,
     quantite: Number(inputQte.value),
-    seuil: Number(inputSeuil.value)
+   seuil,
   };
 
   articles.push(nouvelArticle);

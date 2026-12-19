@@ -265,3 +265,39 @@ h1 {
   max-width: none !important;
   object-fit: cover !important;
 }
+#lecteur-camera.scanner-plein-ecran {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 9999 !important;
+  background: #000 !important;
+  overflow: hidden !important;
+}
+
+#lecteur-camera.scanner-plein-ecran > div,
+#lecteur-camera.scanner-plein-ecran video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+}
+
+#lecteur-camera.scanner-plein-ecran img,
+#lecteur-camera.scanner-plein-ecran canvas[style*="display: none"] {
+  display: none !important;
+}
+.btn-seuil {
+  background: #475569;
+  color: #ffffff;
+  font-size: 0.85rem;
+  padding: 6px 10px;
+}
