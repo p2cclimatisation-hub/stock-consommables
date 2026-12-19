@@ -114,6 +114,7 @@ async function demarrerScan() {
 
   html5QrCode = new Html5Qrcode("lecteur-camera");
   scanActif = true;
+  lecteurCamera.classList.add("scanner-plein-ecran");
 
   try {
     await html5QrCode.start(
@@ -145,6 +146,7 @@ async function arreterScan() {
     html5QrCode.clear();
   }
   scanActif = false;
+  lecteurCamera.classList.remove("scanner-plein-ecran");
   lecteurCamera.hidden = true;
   btnFermerScan.hidden = true;
   btnScanner.hidden = false;
