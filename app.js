@@ -118,7 +118,7 @@ async function demarrerScan() {
 
   try {
     await html5QrCode.start(
-   { facingMode: "environment" },
+  { facingMode: { ideal: "environment" } },
       {
         fps: 10,
         qrbox: (viewfinderWidth, viewfinderHeight) => {
