@@ -1,3 +1,6 @@
+const API_URL = "https://script.google.com/macros/s/AKfycbxVA-28qTCQfxax0mBta0I8nYOf0ZGl-bNbDHv1kk1KZuRiSj41lOWwMrlEJvf2O_Iv/exec";
+
+
 // On récupère la liste sauvegardée, ou on crée une liste de départ avec 2 exemples
 let articles = JSON.parse(localStorage.getItem("mon_stock_complet")) || [
   { id: 1, nom: "Vis à bois 4x40 (boîte)", code: "VIS-440", categorie: "Quincaillerie", quantite: 10, seuil: 5 },
@@ -24,9 +27,41 @@ const listeArticles = document.getElementById("liste-articles");
 
 let html5QrCode = null;
 let scanActif = false;
+async function chargerDepuisCloud() {
+  if (!API_URL || API_URL.includes("COLLE_ICI")) return;
 
+  try {
+    const res = await fetch(API_URL, { method: "GET" });
+    if (!res.ok) return;
+
+    const data = await res.json();
+    if (data && data.ok && Array.isArray(data.articles)) {
+      articles = data.articles;
+      localStorage.setItem("mon_stock_complet", JSON.stringify(articles));
+      afficherArticles();
+    }
+  } catch (err) {
+    console.warn("Synchro lecture impossible (mode local conservé) :", err);
+  }
+}
+
+async function envoyerVersCloud() {
+  if (!API_URL || API_URL.includes("COLLE_ICI")) return;
+
+  try {
+    await fetch(API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ articles })
+    });
+  } catch (err) {
+    console.warn("Synchro écriture impossible (mode local conservé) :", err);
+  }
+}
 function sauvegarder() {
   localStorage.setItem("mon_stock_complet", JSON.stringify(articles));
+  envoyerVersCloud();
 }
 
 function afficherArticles() {
@@ -288,3 +323,4 @@ btnScanner.addEventListener("click", demarrerScan);
 btnFermerScan.addEventListener("click", arreterScan);
 
 afficherArticles();
+chargerDepuisCloud();
