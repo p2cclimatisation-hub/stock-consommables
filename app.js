@@ -336,3 +336,34 @@ btnFermerScan.addEventListener("click", arreterScan);
 
 afficherArticles();
 chargerDepuisCloud();
+function genererListeCommande() {
+  const articlesBas = articles.filter(function (a) {
+    const seuil = typeof a.seuil !== 'undefined' ? a.seuil : (typeof seuilGlobal !== 'undefined' ? seuilGlobal : 0);
+    return a.quantite <= seuil;
+  });
+
+  if (articlesBas.length === 0) {
+    alert('Aucun article en stock bas pour le moment.');
+    return;
+  }
+
+  let texte = 'LISTE DE COMMANDE (' + new Date().toLocaleDateString('fr-FR') + ')\n';
+  texte += '-----------------------------\n';
+
+  articlesBas.forEach(function (a) {
+    const seuil = typeof a.seuil !== 'undefined' ? a.seuil : (typeof seuilGlobal !== 'undefined' ? seuilGlobal : 0);
+    const manquant = Math.max(1, seuil - a.quantite);
+    const code = a.code ? ' [' + a.code + ']' : '';
+    texte += '- ' + a.nom + code + ' : reste ' + a.quantite + ' (seuil ' + seuil + ') -> commander ' + manquant + '\n';
+  });
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texte).then(function () {
+      alert('Liste copiée ! Tu peux la coller dans un SMS ou un email.\n\n' + texte);
+    }).catch(function () {
+      prompt('Copie cette liste de commande :', texte);
+    });
+  } else {
+    prompt('Copie cette liste de commande :', texte);
+  }
+}
