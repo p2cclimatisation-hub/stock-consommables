@@ -366,3 +366,14 @@ flex-shrink: 0;
     font-size: 0.72rem;
   }
 }
+.quantite {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  padding: 2px 4px;
+}
+
+.quantite:active {
+  opacity: 0.7;
+}

@@ -127,7 +127,23 @@ function modifierQuantite(id, changement) {
     }
   }
 }
+function modifierQuantiteDirecte(id) {
+  const article = articles.find(function (a) { return a.id === id; });
+  if (!article) return;
 
+  const saisie = prompt('Nouvelle quantité pour "' + article.nom + '" :', article.quantite);
+  if (saisie === null) return;
+
+  const nouvelleQte = parseInt(saisie.trim(), 10);
+  if (Number.isNaN(nouvelleQte) || nouvelleQte < 0) {
+    alert('Merci de saisir un nombre entier supérieur ou égal à 0.');
+    return;
+  }
+
+  article.quantite = nouvelleQte;
+  sauvegarder();
+  afficherArticles();
+}
 function supprimerArticle(id) {
   articles = articles.filter(function (a) { return a.id !== id; });
   sauvegarder();
