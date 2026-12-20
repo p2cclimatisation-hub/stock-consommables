@@ -1,5 +1,6 @@
 const API_URL = "https://script.google.com/macros/s/AKfycbxVA-28qTCQfxax0mBta0I8nYOf0ZGl-bNbDHv1kk1KZuRiSj41lOWwMrlEJvf2O_Iv/exec";
 
+
 let articles = JSON.parse(localStorage.getItem("mon_stock_complet")) || [];
 
 const formAjout = document.getElementById("form-ajout");
@@ -104,7 +105,7 @@ function afficherArticles() {
       </div>
       <div class="actions">
         <button class="btn btn-moins" onclick="modifierQuantite(${article.id}, -1)">-</button>
-        <span class="quantite">${article.quantite}</span>
+        <span class="quantite" onclick="modifierQuantiteDirecte(${article.id})" title="Cliquer pour modifier la quantité" role="button" tabindex="0">${article.quantite}</span>
         <button class="btn btn-plus" onclick="modifierQuantite(${article.id}, 1)">+</button>
         <button class="btn btn-seuil" onclick="modifierSeuil(${article.id})" title="Modifier le seuil">Seuil (${seuilArticle})</button>
         <button class="btn btn-suppr" onclick="supprimerArticle(${article.id})" title="Supprimer">✕</button>
