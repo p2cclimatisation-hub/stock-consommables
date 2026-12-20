@@ -301,3 +301,17 @@ h1 {
   font-size: 0.85rem;
   padding: 6px 10px;
 }
+[hidden] {
+  display: none !important;
+}
+
+#btn-fermer-scan:not([hidden]) {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2147483647;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
