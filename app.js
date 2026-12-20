@@ -1,11 +1,6 @@
 const API_URL = "https://script.google.com/macros/s/AKfycbxVA-28qTCQfxax0mBta0I8nYOf0ZGl-bNbDHv1kk1KZuRiSj41lOWwMrlEJvf2O_Iv/exec";
 
-
-// On récupère la liste sauvegardée, ou on crée une liste de départ avec 2 exemples
-let articles = JSON.parse(localStorage.getItem("mon_stock_complet")) || [
-  { id: 1, nom: "Vis à bois 4x40 (boîte)", code: "VIS-440", categorie: "Quincaillerie", quantite: 10, seuil: 5 },
-  { id: 2, nom: "Colliers Rilsan (sachet)", code: "RIL-100", categorie: "Camion", quantite: 3, seuil: 5 }
-];
+let articles = JSON.parse(localStorage.getItem("mon_stock_complet")) || [];
 
 const formAjout = document.getElementById("form-ajout");
 const inputNom = document.getElementById("nom-article");
