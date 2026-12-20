@@ -58,6 +58,7 @@ async function envoyerVersCloud() {
 function sauvegarder() {
   localStorage.setItem("mon_stock_complet", JSON.stringify(articles));
   envoyerVersCloud();
+  mettreAJourStatutReseau(true);
 }
 
 function afficherArticles() {
@@ -367,3 +368,19 @@ function genererListeCommande() {
     prompt('Copie cette liste de commande :', texte);
   }
 }
+function mettreAJourStatutReseau(modifLocale = false) {
+  const badge = document.getElementById('badge-statut');
+  if (!badge) return;
+
+  if (navigator.onLine) {
+    badge.className = 'badge-statut badge-online';
+    badge.textContent = modifLocale ? '● En ligne · Sauvegardé' : '● En ligne';
+  } else {
+    badge.className = 'badge-statut badge-offline';
+    badge.textContent = '● Hors ligne · Local';
+  }
+}
+
+window.addEventListener('online', function () { mettreAJourStatutReseau(false); });
+window.addEventListener('offline', function () { mettreAJourStatutReseau(false); });
+document.addEventListener('DOMContentLoaded', function () { mettreAJourStatutReseau(false); });

@@ -377,3 +377,24 @@ flex-shrink: 0;
 .quantite:active {
   opacity: 0.7;
 }
+.badge-statut {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-online {
+  background: #143d29;
+  color: #7ee2a8;
+  border: 1px solid #2b7a52;
+}
+
+.badge-offline {
+  background: #4a2a10;
+  color: #ffb86c;
+  border: 1px solid #b86b24;
+}

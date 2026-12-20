@@ -49,13 +49,14 @@
         Stock bas uniquement
       </label>
     </div>
-
+<span id="badge-statut" class="badge-statut badge-online">● En ligne</span>
     <!-- Sauvegarde / Export / Import -->
     <div class="barre-export">
       <button type="button" id="btn-export-csv" class="btn-secondaire">Exporter CSV</button>
       <button type="button" id="btn-export-json" class="btn-secondaire">Exporter JSON</button>
       <label for="input-import-json" class="btn-secondaire btn-label">Importer JSON</label>
-      <input type="file" id="input-import-json" accept=".json,application/json" hidden><button type="button" id="btn-commande" class="btn-secondaire" onclick="genererListeCommande()">Liste de commande</button>
+     <input type="file" id="input-import-json" accept=".json,application/json" hidden>
+    <button type="button" id="btn-commande" class="btn-secondaire" onclick="genererListeCommande()">Liste de commande</button>
     </div>
 
     <!-- La liste des articles s'affichera ici -->
