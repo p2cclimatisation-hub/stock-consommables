@@ -300,6 +300,8 @@ h1 {
   color: #ffffff;
   font-size: 0.85rem;
   padding: 6px 10px;
+  white-space: nowrap;
+flex-shrink: 0;
 }
 [hidden] {
   display: none !important;
