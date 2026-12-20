@@ -273,6 +273,8 @@ const seuilSaisi = Number(inputSeuil.value);
 
   inputNom.value = "";
   inputCode.value = "";
+  inputQte.value = "";
+    inputSeuil.value = "";
   inputNom.focus();
 });
 
