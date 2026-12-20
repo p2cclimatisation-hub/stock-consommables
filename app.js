@@ -35,7 +35,7 @@ async function chargerDepuisCloud() {
     if (!res.ok) return;
 
     const data = await res.json();
-    if (data && data.ok && Array.isArray(data.articles)) {
+    if (data && data.ok && Array.isArray(data.articles) && data.articles.length > 0) {
       articles = data.articles;
       localStorage.setItem("mon_stock_complet", JSON.stringify(articles));
       afficherArticles();
