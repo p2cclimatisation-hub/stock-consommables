@@ -146,6 +146,13 @@ function modifierQuantiteDirecte(id) {
   afficherArticles();
 }
 function supprimerArticle(id) {
+  const article = articles.find((a) => a.id === id);
+  const nom = article ? article.nom : "cet article";
+
+  if (!confirm(`Supprimer définitivement "${nom}" du stock ?`)) {
+    return;
+  }
+
   articles = articles.filter(function (a) { return a.id !== id; });
   sauvegarder();
   afficherArticles();
