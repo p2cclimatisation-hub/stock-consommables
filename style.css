@@ -398,3 +398,6 @@ flex-shrink: 0;
   color: #ffb86c;
   border: 1px solid #b86b24;
 }
+.conteneur h1 {
+  color: #4745d4;
+}
