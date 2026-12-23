@@ -1,3 +1,34 @@
+const SOUS_CATEGORIES = {
+  "Climatisation": ["Goulotte", "Support", "Cuivre", "Condensat", "Câble télécommande"],
+  "Électricité": ["Câble", "Disjoncteur", "Fourniture", "Goulotte", "Wago", "Divers"],
+  "Plomberie": ["Longueur PVC", "Raccord PVC"],
+  "Quincaillerie": [],
+  "Vis/Chevilles/Fixations": []
+};
+
+function remplirSousCategories(selectEl, categorie, valeurParDefaut = "TOUTES") {
+  if (!selectEl) return;
+  const liste = SOUS_CATEGORIES[categorie] || [];
+  selectEl.innerHTML = "";
+
+  const optDefaut = document.createElement("option");
+  optDefaut.value = valeurParDefaut;
+  optDefaut.textContent = valeurParDefaut === "TOUTES"
+    ? "Toutes les sous-catégories"
+    : "Sous-catégorie (optionnel)";
+  selectEl.appendChild(optDefaut);
+
+  liste.forEach((sousCat) => {
+    const opt = document.createElement("option");
+    opt.value = sousCat;
+    opt.textContent = sousCat;
+    selectEl.appendChild(opt);
+  });
+
+  // Masque automatiquement le menu s'il n'y a pas de sous-catégories (ex: Quincaillerie)
+  selectEl.style.display = liste.length > 0 ? "" : "none";
+}
+
 const API_URL = "https://script.google.com/macros/s/AKfycbxVA-28qTCQfxax0mBta0I8nYOf0ZGl-bNbDHv1kk1KZuRiSj41lOWwMrlEJvf2O_Iv/exec";
 
 
@@ -11,6 +42,8 @@ const inputQte = document.getElementById("qte-article");
 const inputSeuil = document.getElementById("seuil-article");
 const inputRecherche = document.getElementById("recherche");
 const selectFiltreCat = document.getElementById("filtre-cat");
+const selectSousCat = document.getElementById("sous-cat-article");
+const selectFiltreSousCat = document.getElementById("filtre-sous-cat");
 const checkboxFiltreBas = document.getElementById("filtre-bas");
 const btnExportCsv = document.getElementById("btn-export-csv");
 const btnExportJson = document.getElementById("btn-export-json");
@@ -66,6 +99,7 @@ function afficherArticles() {
 
   const texteRecherche = inputRecherche.value.toLowerCase().trim();
   const categorieChoisie = selectFiltreCat.value;
+  const sousCatChoisie = selectFiltreSousCat ? selectFiltreSousCat.value : "TOUTES";
   const seulementBas = checkboxFiltreBas.checked;
 
   const articlesFiltres = articles.filter(function (article) {
@@ -74,16 +108,16 @@ function afficherArticles() {
     const correspondNomOuCode =
       article.nom.toLowerCase().includes(texteRecherche) ||
       codeArticle.includes(texteRecherche);
+      const sousCatArticle = article.sousCategorie || "";
+    const correspondSousCat =
+      sousCatChoisie === "TOUTES" || sousCatArticle === sousCatChoisie;
     const correspondCat = categorieChoisie === "TOUTES" || catArticle === categorieChoisie;
     const seuilArticle = article.seuil ?? 2;
-    const estBas = article.quantite <= seuilArticle;
-
     if (seulementBas) {
-      return correspondNomOuCode && correspondCat && estBas;
-    }
-    return correspondNomOuCode && correspondCat;
-  });
-
+    return correspondNomOuCode && correspondCat && correspondSousCat && estBas;
+  }
+   return correspondNomOuCode && correspondCat && correspondSousCat;
+   });
   if (articlesFiltres.length === 0) {
     listeArticles.innerHTML = '<p class="aucun-resultat">Aucun article trouvé.</p>';
     return;
@@ -101,6 +135,7 @@ function afficherArticles() {
       <div class="infos">
         <strong>${article.nom}</strong>
         <span class="badge-cat">${catArticle}</span>
+        ${article.sousCategorie ? `<span class="badge-sous-cat">${article.sousCategorie}</span>` : ""}
         ${article.code ? `<div class="code-badge">Code : ${article.code}</div>` : ""}
         <div class="message-alerte">${estBas ? "⚠️ Stock bas (seuil : " + seuilArticle + ")" : ""}</div>
       </div>
@@ -318,6 +353,7 @@ const seuilSaisi = Number(inputSeuil.value);
     nom: inputNom.value.trim(),
     code: inputCode.value.trim(),
     categorie: selectCat.value,
+    sousCategorie: selectSousCat ? selectSousCat.value : "",
     quantite: Number(inputQte.value),
    seuil,
   };
@@ -330,11 +366,26 @@ const seuilSaisi = Number(inputSeuil.value);
   inputCode.value = "";
   inputQte.value = "";
     inputSeuil.value = "";
+    if (selectSousCat) {
+        remplirSousCategories(selectSousCat, selectCat.value, "");
+      }
   inputNom.focus();
 });
 
 inputRecherche.addEventListener("input", afficherArticles);
-selectFiltreCat.addEventListener("change", afficherArticles);
+selectCat.addEventListener("change", () => {
+  remplirSousCategories(selectSousCat, selectCat.value, "");
+});
+
+selectFiltreCat.addEventListener("change", () => {
+  remplirSousCategories(selectFiltreSousCat, selectFiltreCat.value, "TOUTES");
+  afficherArticles();
+});
+
+selectFiltreSousCat.addEventListener("change", afficherArticles);
+
+remplirSousCategories(selectSousCat, selectCat.value, "");
+remplirSousCategories(selectFiltreSousCat, selectFiltreCat.value, "TOUTES");
 checkboxFiltreBas.addEventListener("change", afficherArticles);
 btnExportCsv.addEventListener("click", exporterCSV);
 btnExportJson.addEventListener("click", exporterJSON);

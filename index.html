@@ -16,10 +16,15 @@
       <input type="text" id="nom-article" placeholder="Nom de l'article (ex: Chevilles 8mm)" required>
       <input type="text" id="code-article" placeholder="Code / QR (optionnel)">
       <select id="cat-article">
-        <option value="Dépôt">Dépôt</option>
-        <option value="Camion">Camion</option>
-        <option value="Quincaillerie">Quincaillerie</option>
+        <option value="Climatisation">Climatisation</option>
         <option value="Électricité">Électricité</option>
+        <option value="Plomberie">Plomberie</option>
+        <option value="Quincaillerie">Quincaillerie</option>
+        <option value="Vis/Chevilles/Fixations">Vis/Chevilles/Fixations</option>
+      </select>
+      <select id="sous-cat-article">
+        <option value="">Sous-catégorie (optionnel)</option>
+
       </select>
      <input type="number" id="qte-article" placeholder="Qté" min="0">
     <input type="number" id="seuil-article" placeholder="Alerte à" min="0">
@@ -36,21 +41,19 @@
 
     <!-- Barre de recherche et filtres -->
     <div class="barre-filtres">
-      <input type="text" id="recherche" placeholder="🔍 Rechercher par nom ou code...">
+     <input type="text" id="recherche" placeholder="🔍 Rechercher par nom ou code...">
       <select id="filtre-cat">
-        <option value="TOUTES">Toutes les zones</option>
-        <option value="Dépôt">Dépôt</option>
-        <option value="Camion">Camion</option>
-        <option value="Quincaillerie">Quincaillerie</option>
+        <option value="TOUTES">Toutes les rubriques</option>
+        <option value="Climatisation">Climatisation</option>
         <option value="Électricité">Électricité</option>
+        <option value="Plomberie">Plomberie</option>
+        <option value="Quincaillerie">Quincaillerie</option>
+        <option value="Vis/Chevilles/Fixations">Vis/Chevilles/Fixations</option>
       </select>
-      <label class="filtre-label">
-        <input type="checkbox" id="filtre-bas">
-        Stock bas uniquement
-      </label>
-    </div>
-<span id="badge-statut" class="badge-statut badge-online">● En ligne</span>
-    <!-- Sauvegarde / Export / Import -->
+      <select id="filtre-sous-cat">
+        <option value="TOUTES">Toutes les sous-catégories</option>
+      </select>
+</div>
     <div class="barre-export">
       <button type="button" id="btn-export-csv" class="btn-secondaire">Exporter CSV</button>
       <button type="button" id="btn-export-json" class="btn-secondaire">Exporter JSON</button>
