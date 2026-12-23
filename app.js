@@ -100,9 +100,7 @@ function afficherArticles() {
   const texteRecherche = inputRecherche.value.toLowerCase().trim();
   const categorieChoisie = selectFiltreCat.value;
   const sousCatChoisie = selectFiltreSousCat ? selectFiltreSousCat.value : "TOUTES";
-  const seulementBas = checkboxFiltreBas.checked;
-
-  const articlesFiltres = articles.filter(function (article) {
+const seulementBas = checkboxFiltreBas ? checkboxFiltreBas.checked : false;  const articlesFiltres = articles.filter(function (article) {
     const catArticle = article.categorie || "Dépôt";
     const codeArticle = (article.code || "").toLowerCase();
     const correspondNomOuCode =
@@ -386,7 +384,7 @@ selectFiltreSousCat.addEventListener("change", afficherArticles);
 
 remplirSousCategories(selectSousCat, selectCat.value, "");
 remplirSousCategories(selectFiltreSousCat, selectFiltreCat.value, "TOUTES");
-checkboxFiltreBas.addEventListener("change", afficherArticles);
+if (typeof checkboxFiltreBas !== "undefined" && checkboxFiltreBas) checkboxFiltreBas.addEventListener("change", afficherArticles);
 btnExportCsv.addEventListener("click", exporterCSV);
 btnExportJson.addEventListener("click", exporterJSON);
 inputImportJson.addEventListener("change", importerJSON);
