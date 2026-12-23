@@ -402,7 +402,7 @@ flex-shrink: 0;
   color: #1dc0a8;
 }
 body {
-  background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #587ac9 0%, #f0fb51 100%);
   min-height: 100vh;
   margin: 0;
 }
