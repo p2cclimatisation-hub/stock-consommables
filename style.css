@@ -406,3 +406,7 @@ body {
   min-height: 100vh;
   margin: 0;
 }
+.conteneur {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 58, 138, 0.48) 100%);
+  backdrop-filter: blur(8px);
+}
