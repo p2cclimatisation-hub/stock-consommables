@@ -45,7 +45,7 @@ h1 {
 }
 
 .formulaire button {
-  background-color: #3498db;
+  background-color: #ffffff;
   color: rgb(0, 0, 0);
   border: none;
   padding: 8px 15px;
@@ -109,7 +109,7 @@ h1 {
 
 .btn-moins { background-color: #ff1900; }
 .btn-plus { background-color: #07cc59; }
-.btn-suppr { background-color: #68acb1; font-size: 13px; }
+.btn-suppr { background-color: #68acb1f3; font-size: 13px; }
 .barre-filtres {
   display: flex;
   align-items: center;
