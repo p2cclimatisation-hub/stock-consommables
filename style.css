@@ -1,6 +1,6 @@
 body {
   font-family: Arial, sans-serif;
-  background-color: #f4f6f8;
+  background-color: #2e71b4;
   display: flex;
   justify-content: center;
   padding: 30px 15px;
@@ -46,7 +46,7 @@ h1 {
 
 .formulaire button {
   background-color: #3498db;
-  color: white;
+  color: rgb(128, 56, 161);
   border: none;
   padding: 8px 15px;
   border-radius: 5px;
