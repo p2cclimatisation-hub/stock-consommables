@@ -1,6 +1,6 @@
 body {
   font-family: Arial, sans-serif;
-  background-color: #3498db;
+  background-color: #3c4fc6;
   display: flex;
   justify-content: center;
   padding: 30px 15px;
@@ -8,7 +8,7 @@ body {
 }
 
 .conteneur {
-  background: white;
+  background: rgb(175, 247, 115);
   padding: 25px;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -46,7 +46,7 @@ h1 {
 
 .formulaire button {
   background-color: #3498db;
-  color: rgb(37, 33, 161);
+  color: rgb(0, 0, 0);
   border: none;
   padding: 8px 15px;
   border-radius: 5px;
@@ -107,7 +107,7 @@ h1 {
   cursor: pointer;
 }
 
-.btn-moins { background-color: #e53420; }
+.btn-moins { background-color: #ff1900; }
 .btn-plus { background-color: #07cc59; }
 .btn-suppr { background-color: #68acb1; font-size: 13px; }
 .barre-filtres {
@@ -197,7 +197,7 @@ h1 {
 }
 
 .btn-scanner {
-  background-color: #8e44ad;
+  background-color: #24b6b6;
   color: white;
   border: none;
   padding: 10px 16px;
