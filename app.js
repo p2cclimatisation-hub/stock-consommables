@@ -1,9 +1,9 @@
 const SOUS_CATEGORIES = {
-  "Climatisation": ["Goulotte", "Support", "Cuivre", "Condensat", "Câble télécommande"],
-  "Électricité": ["Câble", "Disjoncteur", "Fourniture", "Goulotte", "Wago", "Divers"],
-  "Plomberie": ["Longueur PVC", "Raccord PVC"],
-  "Quincaillerie": [],
-  "Vis/Chevilles/Fixations": []
+  "Climatisation": ["Goulotte", "Support", "Cuivre", "Condensat", "Câble télécommande","Autre / Non classé"],
+  "Électricité": ["Câble", "Disjoncteur", "Fourniture", "Goulotte", "Wago", "Divers","Autre / Non classé"],
+  "Plomberie": ["Longueur PVC", "Raccord PVC","Autre / Non classé"],
+ "Quincaillerie": ["Autre / Non classé"],
+  "Vis/Chevilles/Fixations": ["Autre / Non classé"]
 };
 
 function remplirSousCategories(selectEl, categorie, valeurParDefaut = "TOUTES") {
