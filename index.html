@@ -37,6 +37,14 @@
 <select id="sous-cat-article" disabled>
   <option value="">Sous-catégorie (optionnel)</option>
 </select>
+<!-- Case à cocher pour le 3e niveau (optionnel) -->
+<label id="zone-check-precision" hidden style="display:flex; align-items:center; gap:8px; margin:8px 0;">
+  <input type="checkbox" id="check-precision">
+  Ajouter une 3e sous-catégorie (optionnel)
+</label>
+
+<!-- Champ texte du 3e niveau (masqué tant que la case n'est pas cochée) -->
+<input type="text" id="precision-article" placeholder="Ex. 80x60 Ivoire, Angles, Embouts..." hidden>
 
 <div id="zone-emplacement" hidden>
   <select id="emplacement-article">
@@ -68,6 +76,7 @@
         <option value="Vis/Chevilles/Fixations">Vis/Chevilles/Fixations</option>
       </select>
       <select id="filtre-sous-cat">
+               
         <option value="TOUTES">Toutes les sous-catégories</option>
       </select>
 

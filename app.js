@@ -462,3 +462,48 @@ function mettreAJourStatutReseau(modifLocale = false) {
 window.addEventListener('online', function () { mettreAJourStatutReseau(false); });
 window.addEventListener('offline', function () { mettreAJourStatutReseau(false); });
 document.addEventListener('DOMContentLoaded', function () { mettreAJourStatutReseau(false); });
+const catSelect = document.getElementById("cat-article");
+const sousCatSelect = document.getElementById("sous-cat-article");
+const zoneCheckPrecision = document.getElementById("zone-check-precision");
+const checkPrecision = document.getElementById("check-precision");
+const precisionInput = document.getElementById("precision-article");
+
+function resetPrecision() {
+  if (!zoneCheckPrecision || !checkPrecision || !precisionInput) return;
+  zoneCheckPrecision.hidden = true;
+  checkPrecision.checked = false;
+  precisionInput.hidden = true;
+  precisionInput.value = "";
+}
+
+// Quand on change de catégorie (ex. Climatisation)
+catSelect?.addEventListener("change", () => {
+  const hasCat = catSelect.value !== "";
+  if (sousCatSelect) {
+    sousCatSelect.disabled = !hasCat;
+    if (!hasCat) sousCatSelect.value = "";
+  }
+  resetPrecision();
+});
+
+// Quand on choisit une sous-catégorie (ex. Goulotte)
+sousCatSelect?.addEventListener("change", () => {
+  const hasSousCat = sousCatSelect.value !== "";
+  if (!zoneCheckPrecision) return;
+
+  zoneCheckPrecision.hidden = !hasSousCat;
+  if (!hasSousCat) {
+    checkPrecision.checked = false;
+    precisionInput.hidden = true;
+    precisionInput.value = "";
+  }
+});
+
+// Quand on coche / décoche la 3e sous-catégorie
+checkPrecision?.addEventListener("change", () => {
+  if (!precisionInput) return;
+  precisionInput.hidden = !checkPrecision.checked;
+  if (!checkPrecision.checked) {
+    precisionInput.value = "";
+  }
+});
