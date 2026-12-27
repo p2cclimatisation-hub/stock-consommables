@@ -51,6 +51,7 @@ const zoneEmplacement = document.getElementById("zone-emplacement");
 const selectEmplacement = document.getElementById("emplacement-article");
 const btnNouvelEmplacement = document.getElementById("btn-nouvel-emplacement");
 const inputNouvelEmplacement = document.getElementById("nouvel-emplacement-article");
+const inputFournisseur = document.getElementById("fournisseur-article");
 const checkboxFiltreBas = document.getElementById("filtre-bas");
 const btnExportCsv = document.getElementById("btn-export-csv");
 const btnExportJson = document.getElementById("btn-export-json");
@@ -359,6 +360,7 @@ const emplacementSaisi = inputNouvelEmplacement ? inputNouvelEmplacement.value.t
 const precisionFinale = (checkPrecision && checkPrecision.checked && inputPrecision)
   ? inputPrecision.value.trim()
   : "";
+  const fournisseurFinal = inputFournisseur ? inputFournisseur.value.trim() : "";
       const nouvelArticle = {
         id: Date.now(),
         nom: inputNom.value.trim(),
@@ -366,6 +368,7 @@ const precisionFinale = (checkPrecision && checkPrecision.checked && inputPrecis
         categorie: selectCat.value,
         sousCategorie: selectSousCat ? selectSousCat.value : "",
         precision: precisionFinale,
+        fournisseur: fournisseurFinal,
         emplacement: emplacementFinal,
         quantite: Number(inputQte.value),
         seuil,
@@ -379,6 +382,7 @@ const precisionFinale = (checkPrecision && checkPrecision.checked && inputPrecis
       inputCode.value = "";
       inputQte.value = "";
       inputSeuil.value = "";
+      if (inputFournisseur) inputFournisseur.value = "";
       if (inputNouvelEmplacement) {
         inputNouvelEmplacement.value = "";
         inputNouvelEmplacement.hidden = true;
