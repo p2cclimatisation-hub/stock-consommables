@@ -11,12 +11,12 @@ function remplirSousCategories(selectEl, categorie, valeurParDefaut = "TOUTES") 
   const liste = SOUS_CATEGORIES[categorie] || [];
   selectEl.innerHTML = "";
 
-  const optDefaut = document.createElement("option");
-  optDefaut.value = valeurParDefaut;
-  optDefaut.textContent = valeurParDefaut === "TOUTES"
+const optDefault = document.createElement("option");
+  optDefault.value = valeurParDefaut;
+  optDefault.textContent = valeurParDefaut === "TOUTES"
     ? "Toutes les sous-catégories"
-    : "Sous-catégorie (optionnel)";
-  selectEl.appendChild(optDefaut);
+    : "";
+  selectEl.appendChild(optDefault);
 
   liste.forEach((sousCat) => {
     const opt = document.createElement("option");
