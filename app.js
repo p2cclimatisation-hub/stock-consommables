@@ -26,6 +26,7 @@ const optDefault = document.createElement("option");
   });
 
   // Masque automatiquement le menu s'il n'y a pas de sous-catégories (ex: Quincaillerie)
+  selectEl.disabled = false;
   selectEl.style.display = liste.length > 0 ? "" : "none";
 }
 
@@ -415,6 +416,7 @@ selectFiltreCat.addEventListener("change", () => {
 selectFiltreSousCat.addEventListener("change", afficherArticles);
 
 remplirSousCategories(selectSousCat, selectCat.value, "");
+selectSousCat.disabled = false;
 remplirSousCategories(selectFiltreSousCat, selectFiltreCat.value, "TOUTES");
 if (typeof checkboxFiltreBas !== "undefined" && checkboxFiltreBas) checkboxFiltreBas.addEventListener("change", afficherArticles);
 btnExportCsv.addEventListener("click", exporterCSV);
