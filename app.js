@@ -145,7 +145,7 @@ const seulementBas = checkboxFiltreBas ? checkboxFiltreBas.checked : false;  con
         ${article.sousCategorie ? `<span class="badge-sous-cat">${article.sousCategorie}</span>` : ""}
         ${article.code ? `<div class="code-badge">Code : ${article.code}</div>` : ""}
         <div class="message-alerte">${estBas ? "⚠️ Stock bas (seuil : " + seuilArticle + ")" : ""}</div>
-      </div>
+      </div> <div class="fournisseur-info" style="display:none; font-size:0.85em; margin-top:4px; opacity:0.85;">Fournisseur : ${article.fournisseur || "Non renseigné"}</div>
       <div class="actions">
         <button class="btn btn-moins" onclick="modifierQuantite(${article.id}, -1)">-</button>
         <span class="quantite" onclick="modifierQuantiteDirecte(${article.id})" title="Cliquer pour modifier la quantité" role="button" tabindex="0">${article.quantite}</span>
@@ -154,7 +154,14 @@ const seulementBas = checkboxFiltreBas ? checkboxFiltreBas.checked : false;  con
         <button class="btn btn-suppr" onclick="supprimerArticle(${article.id})" title="Supprimer">✕</button>
       </div>
     `;
-
+const zoneInfos = div.querySelector(".infos");
+const ligneFournisseur = div.querySelector(".fournisseur-info");
+if (zoneInfos && ligneFournisseur) {
+  zoneInfos.style.cursor = "pointer";
+  zoneInfos.addEventListener("click", () => {
+    ligneFournisseur.style.display = ligneFournisseur.style.display === "none" ? "block" : "none";
+  });
+}
     listeArticles.appendChild(div);
   });
 }
