@@ -112,9 +112,11 @@ function afficherArticles() {
 const seulementBas = checkboxFiltreBas ? checkboxFiltreBas.checked : false;  const articlesFiltres = articles.filter(function (article) {
     const catArticle = article.categorie || "Dépôt";
     const codeArticle = (article.code || "").toLowerCase();
+    const fournisseurArticle = (article.fournisseur || "").toLowerCase();
     const correspondNomOuCode =
       article.nom.toLowerCase().includes(texteRecherche) ||
-      codeArticle.includes(texteRecherche);
+      codeArticle.includes(texteRecherche)||
+      fournisseurArticle.includes(texteRecherche);
       const sousCatArticle = article.sousCategorie || "";
     const correspondSousCat =
       sousCatChoisie === "TOUTES" || sousCatArticle === sousCatChoisie;
