@@ -43,6 +43,9 @@ const inputSeuil = document.getElementById("seuil-article");
 const inputRecherche = document.getElementById("recherche");
 const selectFiltreCat = document.getElementById("filtre-cat");
 const selectSousCat = document.getElementById("sous-cat-article");
+const zoneCheckPrecision = document.getElementById("zone-check-precision");
+const checkPrecision = document.getElementById("check-precision");
+const inputPrecision = document.getElementById("precision-article");
 const selectFiltreSousCat = document.getElementById("filtre-sous-cat");
 const zoneEmplacement = document.getElementById("zone-emplacement");
 const selectEmplacement = document.getElementById("emplacement-article");
@@ -353,13 +356,16 @@ const seuilSaisi = Number(inputSeuil.value);
 const emplacementSaisi = inputNouvelEmplacement ? inputNouvelEmplacement.value.trim() : "";
       const emplacementChoisi = selectEmplacement ? selectEmplacement.value : "";
       const emplacementFinal = emplacementSaisi || emplacementChoisi;
-
+const precisionFinale = (checkPrecision && checkPrecision.checked && inputPrecision)
+  ? inputPrecision.value.trim()
+  : "";
       const nouvelArticle = {
         id: Date.now(),
         nom: inputNom.value.trim(),
         code: inputCode.value.trim(),
         categorie: selectCat.value,
         sousCategorie: selectSousCat ? selectSousCat.value : "",
+        precision: precisionFinale,
         emplacement: emplacementFinal,
         quantite: Number(inputQte.value),
         seuil,
@@ -464,8 +470,7 @@ window.addEventListener('offline', function () { mettreAJourStatutReseau(false);
 document.addEventListener('DOMContentLoaded', function () { mettreAJourStatutReseau(false); });
 const catSelect = document.getElementById("cat-article");
 const sousCatSelect = document.getElementById("sous-cat-article");
-const zoneCheckPrecision = document.getElementById("zone-check-precision");
-const checkPrecision = document.getElementById("check-precision");
+
 const precisionInput = document.getElementById("precision-article");
 
 function resetPrecision() {
