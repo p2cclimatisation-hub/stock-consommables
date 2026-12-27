@@ -44,6 +44,10 @@ const inputRecherche = document.getElementById("recherche");
 const selectFiltreCat = document.getElementById("filtre-cat");
 const selectSousCat = document.getElementById("sous-cat-article");
 const selectFiltreSousCat = document.getElementById("filtre-sous-cat");
+const zoneEmplacement = document.getElementById("zone-emplacement");
+const selectEmplacement = document.getElementById("emplacement-article");
+const btnNouvelEmplacement = document.getElementById("btn-nouvel-emplacement");
+const inputNouvelEmplacement = document.getElementById("nouvel-emplacement-article");
 const checkboxFiltreBas = document.getElementById("filtre-bas");
 const btnExportCsv = document.getElementById("btn-export-csv");
 const btnExportJson = document.getElementById("btn-export-json");
@@ -346,25 +350,37 @@ formAjout.addEventListener("submit", function (event) {
   event.preventDefault();
 const seuilSaisi = Number(inputSeuil.value);
   const seuil = inputSeuil.value === "" || Number.isNaN(seuilSaisi) ? 2 : Math.max(0, seuilSaisi);
-  const nouvelArticle = {
-    id: Date.now(),
-    nom: inputNom.value.trim(),
-    code: inputCode.value.trim(),
-    categorie: selectCat.value,
-    sousCategorie: selectSousCat ? selectSousCat.value : "",
-    quantite: Number(inputQte.value),
-   seuil,
-  };
+const emplacementSaisi = inputNouvelEmplacement ? inputNouvelEmplacement.value.trim() : "";
+      const emplacementChoisi = selectEmplacement ? selectEmplacement.value : "";
+      const emplacementFinal = emplacementSaisi || emplacementChoisi;
 
-  articles.push(nouvelArticle);
-  sauvegarder();
-  afficherArticles();
+      const nouvelArticle = {
+        id: Date.now(),
+        nom: inputNom.value.trim(),
+        code: inputCode.value.trim(),
+        categorie: selectCat.value,
+        sousCategorie: selectSousCat ? selectSousCat.value : "",
+        emplacement: emplacementFinal,
+        quantite: Number(inputQte.value),
+        seuil,
+      };
 
-  inputNom.value = "";
-  inputCode.value = "";
-  inputQte.value = "";
-    inputSeuil.value = "";
-    if (selectSousCat) {
+      articles.push(nouvelArticle);
+      sauvegarder();
+      afficherArticles();
+
+      inputNom.value = "";
+      inputCode.value = "";
+      inputQte.value = "";
+      inputSeuil.value = "";
+      if (inputNouvelEmplacement) {
+        inputNouvelEmplacement.value = "";
+        inputNouvelEmplacement.hidden = true;
+      }
+      if (selectEmplacement) selectEmplacement.value = "";
+      if (zoneEmplacement) zoneEmplacement.hidden = true;
+      if (selectSousCat) {
+        selectSousCat.disabled = !selectCat.value;
         remplirSousCategories(selectSousCat, selectCat.value, "");
       }
   inputNom.focus();
@@ -372,7 +388,13 @@ const seuilSaisi = Number(inputSeuil.value);
 
 inputRecherche.addEventListener("input", afficherArticles);
 selectCat.addEventListener("change", () => {
-  remplirSousCategories(selectSousCat, selectCat.value, "");
+  if (selectSousCat) {
+    selectSousCat.disabled = !selectCat.value;
+    remplirSousCategories(selectSousCat, selectCat.value, "");
+  }
+  if (typeof mettreAJourEmplacements === "function") {
+    mettreAJourEmplacements();
+  }
 });
 
 selectFiltreCat.addEventListener("change", () => {

@@ -21,21 +21,32 @@
     </div>
 
     <!-- Formulaire pour ajouter un nouvel article -->
-    <form id="form-ajout" class="formulaire">
-      <input type="text" id="nom-article" placeholder="Nom de l'article (ex: Chevilles 8mm)" required>
-      <input type="text" id="code-article" placeholder="Code / QR (optionnel)">
-      <select id="cat-article">
-        <option value="Climatisation">Climatisation</option>
-        <option value="Électricité">Électricité</option>
-        <option value="Plomberie">Plomberie</option>
-        <option value="Quincaillerie">Quincaillerie</option>
-        <option value="Vis/Chevilles/Fixations">Vis/Chevilles/Fixations</option>
-        <option value="Divers">Divers</option>
-      </select>
-      <select id="sous-cat-article">
-        <option value="">Sous-catégorie (optionnel)</option>
+    <select id="cat-article">
+  <option value="Climatisation">Climatisation</option>
+  <option value="Électricité">Électricité</option>
+  <option value="Plomberie">Plomberie</option>
+  <option value="Quincaillerie">Quincaillerie</option>
+  <option value="Vis/Chevilles/Fixations">Vis/Chevilles/Fixations</option>
+  <option value="Divers">Divers</option>
+</select>
 
-      </select>
+<select id="sous-cat-article" disabled>
+  <option value="">Sous-catégorie (optionnel)</option>
+</select>
+
+<div id="zone-emplacement" hidden>
+  <select id="emplacement-article">
+    <option value="">Emplacement / casier (optionnel)</option>
+  </select>
+  <button type="button" id="btn-nouvel-emplacement">+</button>
+  <input
+    type="text"
+    id="nouvel-emplacement-article"
+    placeholder="Nouvel emplacement"
+    hidden
+  >
+</div>
+  
      <input type="number" id="qte-article" placeholder="Qté" min="0">
     <input type="number" id="seuil-article" placeholder="Alerte à" min="0">
       <button type="submit">Ajouter</button>
